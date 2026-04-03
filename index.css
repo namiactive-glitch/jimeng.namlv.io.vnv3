@@ -1,0 +1,56 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-luxury-gold: #f97316;
+  --color-luxury-purple: #ffffff;
+  --color-luxury-purple-dark: #ffffff;
+  --color-luxury-purple-light: #f9fafb;
+  --color-luxury-paper: #ffffff;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-slate-900 antialiased font-semibold;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-serif font-bold text-slate-900;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-orange-600 hover:bg-orange-500 text-white font-black py-3 px-8 rounded-full transition-all active:scale-[0.98] shadow-lg shadow-orange-500/20 flex items-center justify-center gap-2 uppercase tracking-widest text-xs;
+  }
+  
+  .btn-secondary {
+    @apply bg-white border border-orange-400/50 hover:border-orange-400 text-orange-600 font-black py-3 px-8 rounded-full transition-all active:scale-[0.98] flex items-center justify-center gap-2 uppercase tracking-widest text-xs;
+  }
+  
+  .input-field {
+    @apply w-full px-6 py-3.5 bg-white border border-slate-200 rounded-2xl focus:ring-2 focus:ring-orange-400/40 focus:border-orange-400 transition-all text-sm font-bold outline-none text-slate-900 placeholder:text-slate-400;
+  }
+
+  .luxury-card {
+    @apply bg-white border border-slate-200 rounded-[2rem] p-8 shadow-xl;
+  }
+  
+  .luxury-label {
+    @apply text-[11px] font-black text-orange-600 uppercase tracking-[0.2em] mb-2 block;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-orange-400/30 rounded-full hover:bg-orange-400/50 transition-colors;
+  }
+}
