@@ -3,7 +3,6 @@ import React, { useState, useEffect } from 'react';
 import { Cpu, Settings, X, Save, AlertCircle } from 'lucide-react';
 import CinematicPromptModule from './modules/CinematicPromptModule';
 import StoryStudioModule from './modules/StoryStudioModule';
-import SeriesDirectorModule from './modules/SeriesDirectorModule';
 import FashionAiModule from './modules/FashionAiModule';
 import VideoAnalysisModule from './modules/VideoAnalysisModule';
 import SalesAiModule from './modules/SalesAiModule';
@@ -14,8 +13,8 @@ import { getStoredKeys, saveStoredKeys, resetExhaustedKeys, getSelectedModel, se
 import { motion, AnimatePresence } from 'framer-motion';
 
 const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'single' | 'series' | 'story' | 'fashion' | 'video-copy' | 'sales'>(() => {
-    const saved = loadState<'single' | 'series' | 'story' | 'fashion' | 'video-copy' | 'sales'>('activeTab', 'single');
+  const [activeTab, setActiveTab] = useState<'single' | 'story' | 'fashion' | 'video-copy' | 'sales'>(() => {
+    const saved = loadState<'single' | 'story' | 'fashion' | 'video-copy' | 'sales'>('activeTab', 'single');
     console.log('activeTab initial:', saved);
     return saved;
   });
@@ -101,13 +100,6 @@ const App: React.FC = () => {
                 Đa chủ đề
               </button>
               <button 
-                onClick={() => setActiveTab('series')}
-                className={`w-full px-6 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-3 ${activeTab === 'series' ? 'bg-orange-600 text-white shadow-lg shadow-orange-600/20' : 'text-slate-400 hover:text-slate-600 bg-slate-50 hover:bg-slate-100'}`}
-              >
-                <Video className="w-4 h-4" />
-                Phim Bộ
-              </button>
-              <button 
                 onClick={() => setActiveTab('fashion')}
                 className={`w-full px-6 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-3 ${activeTab === 'fashion' ? 'bg-orange-600 text-white shadow-lg shadow-orange-600/20' : 'text-slate-400 hover:text-slate-600 bg-slate-50 hover:bg-slate-100'}`}
               >
@@ -167,7 +159,6 @@ const App: React.FC = () => {
           <div className="p-4 lg:p-8">
             {activeTab === 'single' && <CinematicPromptModule />}
             {activeTab === 'story' && <StoryStudioModule />}
-            {activeTab === 'series' && <SeriesDirectorModule />}
             {activeTab === 'fashion' && <FashionAiModule />}
             {activeTab === 'video-copy' && <VideoAnalysisModule />}
             {activeTab === 'sales' && <SalesAiModule />}
